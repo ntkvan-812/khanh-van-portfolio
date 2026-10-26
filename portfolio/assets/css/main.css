@@ -463,3 +463,82 @@ mark{background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 
   .thanks .s1{top:70px;left:80%;width:36px}
   .thanks .s2{display:none}
 }
+
+/* ================= ART DIRECTION LAYER: "tạp chí cá nhân" ================= */
+/* Folio: dòng chạy đầu trang như tạp chí, lặp lại ở mọi chương để nối các phần thành một ấn phẩm */
+.folio{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt);border-bottom:1px solid var(--line);padding-bottom:10px;margin:-36px 0 clamp(36px,4vw,56px)}
+.folio span:nth-child(2){font-weight:600}
+.folio .pg{text-align:right;font-family:var(--serif);font-variation-settings:"wdth" 62.5;font-size:22px;letter-spacing:0}
+.bg-pink .folio{color:var(--ink);border-color:rgba(29,33,51,.2)}
+.bleed{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important}
+
+/* About = thư ngỏ: chữ cái đầu lớn, chữ ký tay ở cuối */
+.letter .body:first-of-type::first-letter{font-family:var(--serif);font-variation-settings:"wdth" 62.5;color:var(--cobalt);float:left;font-size:96px;line-height:.78;margin:8px 12px 0 0}
+.letter .sig{font-size:56px;margin-top:18px;transform:rotate(-4deg);transform-origin:left;display:inline-block}
+/* Kỹ năng dạng mục lục thay cho 5 cột icon */
+.skills .list{grid-template-columns:1fr;gap:0}
+.skills .list li{display:grid;grid-template-columns:56px 1fr 1.15fr;gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.skills .list li:last-child{border-bottom:1px solid var(--line)}
+.skills .list .ib{width:40px;height:40px}
+.skills .list .serif{font-size:clamp(26px,2.6vw,36px);margin:0}
+.skills .list p.small{margin:0;font-size:14px}
+
+/* Mục lục dự án: số trang lớn, ảnh lớn hơn */
+.index li a{grid-template-columns:90px 1.4fr 1.3fr 1fr 210px;padding:24px 0}
+.index li .num{font-size:72px}
+.index li img{width:210px}
+.index li:nth-child(even) img{transform:rotate(2deg)} .index li:nth-child(odd) img{transform:rotate(-2deg)}
+
+/* Mở chương Rino: tên chương tràn khổ, laptop đè lên chữ */
+.case-open .grid{grid-template-columns:1fr;position:relative}
+.case-open h2{font-size:clamp(140px,21vw,300px);line-height:.82;margin-left:-.04em}
+.case-open .grid>div:first-child{position:relative;z-index:1}
+.case-open .grid>div:first-child>.body{max-width:520px}
+.case-open .laptop{position:absolute;right:-2%;top:150px;width:54%;z-index:2}
+
+/* Dải tranh học sinh tràn mép: khoảnh khắc "gallery" của cả trang */
+.art.bleed{gap:0;margin-top:70px;grid-template-columns:repeat(6,1fr);background:var(--cream)}
+.art.bleed img{border:0;border-radius:0;box-shadow:none;margin:0!important;aspect-ratio:4/5}
+.art.bleed .hl{outline:4px solid var(--red);outline-offset:-4px}
+.art.bleed .note{left:calc(50vw + 8%);top:-50px}
+
+/* Ảnh phụ huynh chia sẻ: dải tràn mép */
+.shares.bleed{gap:0;margin-top:18px}
+.shares.bleed img{border:0;border-radius:0;box-shadow:none;aspect-ratio:1;object-fit:cover}
+
+/* Sống Bật Chất: khung phim cinema tràn mép, tỉ lệ 2.39:1 */
+.film{grid-template-columns:1fr;gap:40px}
+.film .shot{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.film .shot .frame{border:0;border-radius:0;background:var(--ink);padding:clamp(24px,3.4vw,48px) 0}
+.film .shot .frame img{width:min(1120px,92%);margin:0 auto;border-radius:2px;aspect-ratio:2.39/1;object-fit:cover;object-position:center 60%}
+.film .shot .tag{right:auto;left:calc(50vw - min(560px,46vw) + 10px);top:-22px}
+.film>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:10px 60px;align-items:start}
+.film>div:last-child>.kicker:first-child,.film>div:last-child>h3{grid-column:1}
+.film>div:last-child>h3{grid-row:2}
+.film>div:last-child>.body{grid-column:1;grid-row:3}
+.film>div:last-child>.kicker:nth-of-type(2){grid-column:2;grid-row:2;align-self:end}
+.film>div:last-child>.roles4{grid-column:2;grid-row:3}
+
+@media (max-width:1100px){
+  .index li a{grid-template-columns:70px 1.3fr 1.2fr 150px}
+  .index li img{width:150px}
+  .case-open .laptop{position:static;width:100%;margin-top:30px}
+}
+@media (max-width:760px){
+  .folio{grid-template-columns:1fr auto;margin-top:-30px;font-size:10.5px}
+  .folio span:first-child{display:none}
+  .skills .list li{grid-template-columns:44px 1fr;gap:4px 14px}
+  .skills .list p.small{grid-column:2}
+  .index li a{grid-template-columns:52px 1fr 96px;padding:18px 0}
+  .index li .num{font-size:44px}
+  .index li img{width:96px}
+  .case-open h2{font-size:31vw}
+  .art.bleed{grid-template-columns:repeat(3,1fr)}
+  .art.bleed .note{left:auto}
+  .shares.bleed{grid-template-columns:1fr 1fr}
+  .film .shot .frame img{width:100%}
+  .film .shot .tag{left:16px}
+  .film>div:last-child{grid-template-columns:1fr}
+  .film>div:last-child>*{grid-column:1!important;grid-row:auto!important}
+  .letter .body:first-of-type::first-letter{font-size:72px}
+}
