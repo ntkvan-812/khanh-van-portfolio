@@ -1,0 +1,6 @@
+Nguồn: https://github.com/pbakaus/impeccable
+Commit: 989c484c091d26f10fa102767eefc0da2e62ec67 (2026-10-26), plugin 4.7.1, engine 0.1.17
+Cách cài: chép bản build Claude Code dạng project (.claude/skills/impeccable, .claude/agents/impeccable-*.md) từ repo chính thức,
+tương đương `npx impeccable install --providers=claude --scope=project --no-hooks`.
+Bộ cài npx không dùng được trên Claude Code web vì impeccable.style bị chặn mạng.
+Engine được launcher tự tải từ GitHub Releases vào ~/.impeccable/bin/ và kiểm tra SHA-256 theo scripts/engine-checksums.txt.
